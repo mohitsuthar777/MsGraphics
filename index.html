@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MS Graphics | Professional Design Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/all.min.css">
+    
+    <style>
+        :root {
+            --bg-deep: #0a0a0a;
+            --card-dark: #141414;
+            --gold-primary: #D4AF37; /* Champagne Gold */
+            --gold-secondary: #C5A028;
+            --text-white: #F8F8F8;
+            --text-muted: #A0A0A0;
+            --whatsapp-green: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #111; }
+        ::-webkit-scrollbar-thumb { background: var(--gold-primary); border-radius: 10px; }
+
+        /* --- Professional Header --- */
+        header {
+            padding: 80px 20px;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .brand-name {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 700;
+            letter-spacing: 4px;
+            background: linear-gradient(to right, #D4AF37, #FBF5E6, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
+        }
+
+        .tagline {
+            color: var(--text-muted);
+            font-weight: 300;
+            letter-spacing: 1.5px;
+            margin-bottom: 25px;
+        }
+
+        .highlight-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            margin-bottom: 35px;
+        }
+
+        /* --- Buttons --- */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            padding: 14px 28px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.4s ease;
+        }
+
+        .btn-gold {
+            background: var(--gold-primary);
+            color: #000;
+        }
+
+        .btn-gold:hover {
+            background: #fff;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-wa-header {
+            background: transparent;
+            border: 1px solid var(--whatsapp-green);
+            color: var(--whatsapp-green);
+        }
+
+        .btn-wa-header:hover {
+            background: var(--whatsapp-green);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.3);
+        }
+
+        /* --- Pricing Grid --- */
+        .section-heading {
+            text-align: center;
+            padding: 60px 20px 40px;
+        }
+
+        .section-heading h2 {
+            font-size: 2rem;
+            color: var(--text-white);
+            display: inline-block;
+            border-bottom: 2px solid var(--gold-primary);
+            padding-bottom: 10px;
+        }
+
+        .pricing-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--card-dark);
+            border: 1px solid #222;
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: var(--gold-primary);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+        }
+
+        .card.featured {
+            border: 1px solid var(--gold-primary);
+            background: linear-gradient(145deg, #141414, #1a1a1a);
+            transform: scale(1.03);
+        }
+
+        .best-value {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--gold-primary);
+            color: #000;
+            padding: 4px 15px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 3px;
+            text-transform: uppercase;
+        }
+
+        .price-tag {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            margin: 20px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        .feature-item i { color: var(--gold-primary); font-size: 0.8rem; }
+
+        /* --- Extra Services Bar --- */
+        .extra-bar {
+            background: #111;
+            padding: 30px;
+            margin: 40px 20px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid var(--gold-primary);
+        }
+
+        /* --- Order Form --- */
+        .form-container {
+            max-width: 550px;
+            margin: 60px auto;
+            background: #141414;
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #222;
+        }
+
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 0.85rem; color: var(--gold-primary); margin-bottom: 8px; }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 14px;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--gold-primary);
+            color: black;
+            padding: 16px;
+            border: none;
+            font-weight: 700;
+            border-radius: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Floating WhatsApp Button (Proper & Pulsating) --- */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        @media (max-width: 600px) {
+            .card.featured { transform: scale(1); }
+            .brand-name { font-size: 2.2rem; }
+            .form-container { margin: 20px; padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="highlight-badge">Exclusive Graphic Design</div>
+        <h1 class="brand-name">MS GRAPHICS</h1>
+        <p class="tagline">Premium Social Media Design Service</p>
+        <p style="color: #666; font-size: 0.9rem; margin-bottom: 30px;">
+            <i class="fas fa-check"></i> 100% Digital Design | <i class="fas fa-times"></i> No Printing Cost
+        </p>
+        
+        <div class="btn-container">
+            <a href="tel:+918469885630" class="btn-action btn-gold">
+                <i class="fas fa-phone"></i>Call Now
+            </a>
+            <a href="https://wa.me/918469885630" class="btn-action btn-wa-header">
+                <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <div class="section-heading">
+        <h2>અમારા પ્લાન્સ</h2>
+    </div>
+
+    <div class="pricing-wrapper">
+        <div class="card">
+            <h3>Monthly Plan</h3>
+            <div class="price-tag">₹1499</div>
+            <div class="feature-item"><i class="fas fa-star"></i> 12–15 Posts per Month</div>
+            <div class="feature-item"><i class="fas fa-star"></i> Creative Concept Designs</div>
+            <div class="feature-item"><i class="fas fa-star"></i> High-Resolution (HD)</div>
+            <div class="feature-item"><i class="fas fa-star"></i> Business Branding</div>
+            <a href="#order" class="btn-action btn-gold" style="justify-content: center; margin-top: 20px;">પસંદ કરો</a>
+        </div>
+
+        <div class="card featured">
+            <div class="best-value">Best Value</div>
+            <h3>Yearly Plan</h3>
+            <div class="price-tag">₹2999</div>
+            <div class="feature-item"><i class="fas fa-check-double"></i> 25–30 Festival Posters</div>
+            <div class="feature-item"><i class="fas fa-check-double"></i> 1 Poster for Every Festival</div>
+            <div class="feature-item"><i class="fas fa-check-double"></i> FREE 2-3 Posts Monthly</div>
+            <div class="feature-item"><i class="fas fa-check-double"></i> Full Year Support</div>
+            <a href="#order" class="btn-action btn-gold" style="justify-content: center; margin-top: 20px;">ઓર્ડર બુક કરો</a>
+        </div>
+
+        <div class="card">
+            <h3>Single Designs</h3>
+            <div class="price-tag" style="font-size: 1.8rem;">₹100 - ₹200</div>
+            <div class="feature-item"><i class="fas fa-paint-brush"></i> Normal Poster: ₹100</div>
+            <div class="feature-item"><i class="fas fa-gem"></i> Premium Poster: ₹200</div>
+            <div class="feature-item"><i class="fas fa-bolt"></i> Quick Turnaround</div>
+            <div class="feature-item"><i class="fas fa-image"></i> HD Quality Image</div>
+            <a href="#order" class="btn-action btn-gold" style="justify-content: center; margin-top: 20px;">પસંદ કરો</a>
+        </div>
+    </div>
+
+    <div class="extra-bar">
+        <h3 style="color: var(--gold-primary); margin-bottom: 10px;">Extra Services</h3>
+        <p>Urgent Delivery: <b>₹50 – ₹100</b> &nbsp; | &nbsp; Reel / Video Editing: <b>₹300 – ₹800</b></p>
+    </div>
+
+    <div class="section-heading" id="order">
+        <h2>Order Now</h2>
+    </div>
+    <div class="form-container">
+        <form id="orderForm">
+            <div class="input-group">
+                <label>તમારું નામ</label>
+                <input type="text" id="cust_name" placeholder="તમારું નામ લખો" required>
+            </div>
+            <div class="input-group">
+                <label>બિઝનેસનું નામ</label>
+                <input type="text" id="biz_name" placeholder="તમારી દુકાન કે કંપનીનું નામ" required>
+            </div>
+            <div class="input-group">
+                <label>પ્લાન પસંદ કરો</label>
+                <select id="selected_plan">
+                    <option>Yearly Plan (₹2999)</option>
+                    <option>Monthly Plan (₹1499)</option>
+                    <option>Single Poster Design</option>
+                </select>
+            </div>
+            <button type="submit" class="submit-btn">
+                <i class="fab fa-whatsapp"></i> WhatsApp પર ઓર્ડર આપો
+            </button>
+        </form>
+    </div>
+
+    <footer style="text-align: center; padding: 40px; border-top: 1px solid #222; color: #555;">
+        <p>© 2026 MS GRAPHICS. Design with Perfection.</p>
+    </footer>
+
+   <a href="https://wa.me/918469885630?text=Hi MS Graphics, I am interested in your services." class="wa-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+    <script>
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('cust_name').value;
+            const bname = document.getElementById('biz_name').value;
+            const plan = document.getElementById('selected_plan').value;
+            const myNumber = "918469885630";
+
+            const text = `*નવો ઓર્ડર - MS Graphics*%0A%0A` +
+                         `*ગ્રાહકનું નામ:* ${name}%0A` +
+                         `*બિઝનેસનું નામ:* ${bname}%0A` +
+                         `*પસંદ કરેલ પ્લાન:* ${plan}%0A%0A` +
+                         `પ્લીઝ મારો ઓર્ડર કન્ફર્મ કરશો.`;
+
+            window.open(`https://wa.me/${myNumber}?text=${text}`, '_blank');
+        });
+    </script>
+
+</body>
+  </html>
